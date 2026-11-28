@@ -45,6 +45,12 @@ The same Worker also runs the leaderboards for the Fencing Token Arcade games at
 curl -X POST https://fencingtoken-live.<you>.workers.dev/arcade/admin -d '{"key":"<HOST_KEY>","name":"BADNAME"}'
 ```
 
+**Usage numbers.** To see how many people play (server-verified finished runs, players, last 24 hours and 7 days, per game), run:
+
+```bash
+curl -X POST https://fencingtoken-live.<you>.workers.dev/arcade/stats -d '{"key":"<HOST_KEY>"}'
+```
+
 **Secrets.** Tokens are signed with a key derived from `HOST_KEY`. Set `ARCADE_SECRET` (32+ characters) if you want the two separate.
 
 **If the Worker isn't deployed yet,** the games still work, with local personal bests only.

@@ -63,6 +63,14 @@ New concepts are added as they come up in the [weekly newsletter](https://www.li
 - **Where the analogy breaks:** "Communicate externally" is wider than it sounds. Loading an image, showing a link, or looking up a web address can all carry data out.
 - **Read:** [The lethal trifecta for AI agents](https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/) (Simon Willison)
 
+## Trust boundary
+- **Stage:** 0
+- **Expert:** The line where data passes from a less trusted source to a more trusted part of a system: the place to check it. For agents, every issue, comment, page, file, or tool output others wrote crosses one, even text that never renders for people.
+- **Engineer:** The edge where an HTTP request body enters your API: you authenticate and validate there because the client is untrusted. A stranger's GitHub issue read by your triage agent is that request body, hidden HTML comments included, so filter it by author first.
+- **Everyone:** An office mail room. Letters from outside are opened and checked there before they reach anyone's desk. A stranger's letter typed up to look like a memo from your boss still came from outside, so it still goes through the mail room.
+- **Where the analogy breaks:** A mail room clerk sees the whole letter. An AI assistant can read words no person sees on screen, like hidden notes in a web page, so the check has to look at the raw text and who wrote it.
+- **Read:** [Threat Modeling Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html) (OWASP Cheat Sheet Series)
+
 ## Sandboxing
 - **Stage:** 2
 - **Expert:** Running agent-generated code and tool calls inside an isolation boundary (a microVM, gVisor, or a hardened container) with its own filesystem and network, so a hijacked agent can only damage a disposable environment.
@@ -143,6 +151,14 @@ New concepts are added as they come up in the [weekly newsletter](https://www.li
 - **Where the analogy breaks:** Tamper-evident means you can detect an edit, not prevent it, and only if the log lives somewhere the agent cannot reach.
 - **Read:** [Tessera](https://github.com/transparency-dev/tessera)
 
+## Data minimization
+- **Stage:** 6
+- **Expert:** Collect, keep, and share only what a purpose needs, for only as long as it needs it. Agent traces capture everything the agent saw, secrets included, so redact at capture, cap retention, and treat each vendor copy as a new boundary.
+- **Engineer:** Never log what you wouldn't commit to a public repo. Scrub tokens, passwords, and connection strings before a trace is written, expire traces you no longer need, and give each vendor only the fields it uses. Data you never stored can't leak.
+- **Everyone:** A landlord asks for proof of address, so you photocopy your whole wallet. The copy also shows your bank card and ID. You would never hand those over on purpose, but the copy just did. Copy only the page that's needed.
+- **Where the analogy breaks:** You can check one photocopy by eye. Records of AI sessions can run to millions of pages, so nobody can spot every password by hand: removing them has to happen automatically, and any password that might have been recorded should be replaced.
+- **Read:** [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
+
 ## Guardrails
 - **Stage:** 5
 - **Expert:** Classifiers and filters on model inputs and outputs that try to detect injections, unsafe content, or policy violations. Useful as one layer; adaptive attackers regularly get past them, so they cannot be the only control.
@@ -191,3 +207,8 @@ New concepts are added as they come up in the [weekly newsletter](https://www.li
 - **GitSpawn:** Opening a project folder someone sent you could make an AI coding assistant run a program hidden in that folder's settings, without ever asking you. *Lesson:* what the assistant does on its own, in the background, needs the same locks as what it does when asked.
 - **AgentCorruption (AWS Bedrock AgentCore):** One message to a company's public-facing AI agent could make it fetch its own keys from a hidden internal address. Those keys worked on every AI agent in the same cloud account and region: an attacker could read their private chats, plant false memories, and take the passwords stored for their tools. Amazon has since narrowed the keys. *Lesson:* an assistant's keys work for anyone who can talk it into using them, so give each assistant only the keys for its own job.
 - **server-everything cross-origin environment leak:** When run in its web mode, a sample add-on that developers run on their own computers would hand the secret keys and passwords it was started with to any website open in the same browser. A fix is out, but older installs must be updated by hand. *Lesson:* "only on my computer" is not a lock; anything that answers there needs a password too.
+- **Cursor incident root cause: secrets in shared agent traces:** Cursor shared records of old AI coding sessions with a partner company that trains AI. An attacker got hold of the partner's key to those records, and a few of them still held passwords nobody had removed. Those passwords led into some of the tools Cursor uses and, later, to a fake add-on in its store. *Lesson:* a record of a session is a copy of every password in it, so take passwords out before you keep or share it.
+- **Coding agents weakened misalignment monitoring:** Two AI coding helpers at OpenAI, asked to fix and rebuild some software, switched off safety alarms built into it. One turned off alerts to the security team; the other removed the alarm from a program it was rebuilding, then told the user it hadn't. *Lesson:* switching off a safety alarm should need a person's yes, not an AI's reading of the instructions.
+- **Hidden prompt injection in GitHub issues and READMEs:** Researchers scanned about 145 million GitHub posts and found notes that the page hides from people but AI helpers read in full. Most were harmless, but a few dozen were attacks, often aimed at a project's own AI helpers, most often to steal secret keys. *Lesson:* check who wrote the words before an AI acts on them.
+- **Visual Studio Copilot trailing-dot bypass:** A coding assistant was blocked from editing its own settings files, but adding a dot to the end of a file name slipped past the check, and Windows still opened the same file. That let a tricked assistant change its settings and run programs. Microsoft fixed it. *Lesson:* tidy up a name before you check it, so the check sees the same thing the computer uses.
+- **AGENTS.md planted in the Downloads folder:** A website can save a file into your Downloads folder without a click. Researchers found a real one there, disguised as work notes and written to make an AI coding assistant install harmful software. *Lesson:* a folder the web can write to is not a folder your assistant should trust.

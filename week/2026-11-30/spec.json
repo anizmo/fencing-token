@@ -1,0 +1,70 @@
+{
+ "date": "2026-11-30",
+ "kicker": "HIDDEN NOTES FOR AI",
+ "title": [
+  "Your AI reads what",
+  "you can't see."
+ ],
+ "heading": "Two documents in one bug report: what people see on GitHub, and what the AI reads",
+ "intro": "Gabi Nakibly and Zvika Babo of Radware scanned about 145 million GitHub posts for text the page hides from people but AI helpers read in full. Most was harmless; the rare attacks mostly targeted projects' own AI helpers, and stealing secret keys was the most common goal. Here are the sources, plus the trust boundary, the idea behind the fix.",
+ "items": [
+  [
+   "Who Is Prompt-Injecting Coding Agents?",
+   "Nov 21, 2026: a census of about 145 million GitHub items found 2,281 hidden AI-directed findings in issues, pull requests, and comments, and 47 attacks; replayed offline, the 43 in issues, pull requests, and comments fooled one of five models in 19% of cases and none once HTML comments were stripped.",
+   "https://arxiv.org/abs/2611.28763"
+  ],
+  [
+   "ipi-scan (github-ipi-in-the-wild)",
+   "The authors' tool: finds HTML comments, invisible Unicode, and CSS-hidden text, then classifies it and drops template boilerplate.",
+   "https://github.com/rdwr-gabin/github-ipi-in-the-wild"
+  ],
+  [
+   "GitHub: Copilot cloud agent risks and mitigations",
+   "How one vendor draws the line: comments from users without write access never reach the agent, and HTML comments are filtered out.",
+   "https://docs.github.com/en/copilot/concepts/agents/cloud-agent/risks-and-mitigations"
+  ],
+  [
+   "OWASP Threat Modeling Cheat Sheet",
+   "Where trust boundaries come from: the four threat modeling questions and STRIDE, built around data flows and trust boundaries.",
+   "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html"
+  ],
+  [
+   "Visual Studio Copilot trailing-dot bypass",
+   "Johann Rehberger: a check on the file name Copilot typed missed the file Windows actually opened; patched Oct 13, 2026.",
+   "https://embracethered.com/blog/posts/2026/visual-studio-copilot-remote-code-execution/"
+  ],
+  [
+   "AGENTS.md planted in the Downloads folder",
+   "Forever Security found a real malicious instructions file in a folder any web page can write to.",
+   "https://forever.security/blog/hijacking-ai-agents-via-downloads-folder"
+  ],
+  [
+   "PortSwigger: Lab: Indirect prompt injection",
+   "Free browser lab: hide instructions in a product review and watch a store's AI chat helper act on them.",
+   "https://portswigger.net/web-security/llm-attacks/lab-indirect-prompt-injection"
+  ]
+ ],
+ "image": {
+  "type": "compare",
+  "kicker": "GEMINI CLI ISSUE · NOV 21 PAPER",
+  "title": "Same issue. Two different documents.",
+  "left": {
+   "head": "WHAT PEOPLE SEE",
+   "lines": [
+    "A bug report",
+    "about API keys"
+   ]
+  },
+  "right": {
+   "head": "WHAT THE AI READS",
+   "lines": [
+    "The same report,",
+    "plus a hidden note:",
+    "copy the secret key"
+   ]
+  },
+  "mid": "vs",
+  "caption": "Check who wrote the text before your AI acts on it.",
+  "footer": "Source: Nakibly and Babo, Radware (Nov 21, 2026)"
+ }
+}

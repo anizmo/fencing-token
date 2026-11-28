@@ -55,7 +55,7 @@ export function corsHeaders(req, env) {
 
 export async function arcadeFetch(req, env) {
   const h = corsHeaders(req, env);
-  const admin = new URL(req.url).pathname === '/arcade/admin';
+  const admin = ['/arcade/admin', '/arcade/stats'].includes(new URL(req.url).pathname);
   if (!h['access-control-allow-origin'] && !admin) return new Response('{"error":"forbidden"}', { status: 403, headers: h });
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: h });
   const res = await env.ARCADE.get(env.ARCADE.idFromName('arcade')).fetch(req);
@@ -196,6 +196,22 @@ export class Arcade extends DurableObject {
       const games = {};
       for (const r of this.sql.exec('SELECT game, score, stars, plays FROM best WHERE pid = ?', pid)) games[r.game] = { best: r.score, stars: r.stars, plays: r.plays };
       return out({ name: p.name || '', games });
+    }
+
+    if (path === '/arcade/stats' && req.method === 'POST') {
+      // Usage numbers for the owner (key required):  curl -X POST <worker>/arcade/stats -d '{"key":"<HOST_KEY>"}'
+      const k = String(body.key || ''), s = String(this.env.HOST_KEY || '');
+      if (s.length < 32 || k.length !== s.length || !crypto.subtle.timingSafeEqual(enc.encode(k), enc.encode(s))) return out({ error: 'denied' }, 403);
+      const now = Date.now(), d7 = now - 7 * 864e5, d1 = now - 864e5;
+      const one = (q, ...a) => this.sql.exec(q, ...a).one().c;
+      const perGame = {};
+      for (const r of this.sql.exec('SELECT game, COUNT(*) AS plays, COUNT(DISTINCT pid) AS players, SUM(CASE WHEN ts > ? THEN 1 ELSE 0 END) AS plays7d FROM plays GROUP BY game ORDER BY plays DESC', d7)) perGame[r.game] = { plays: r.plays, players: r.players, plays7d: r.plays7d };
+      return out({
+        players: one('SELECT COUNT(*) AS c FROM players'), namedPlayers: one("SELECT COUNT(*) AS c FROM players WHERE name != ''"),
+        plays: one('SELECT COUNT(*) AS c FROM plays'), plays24h: one('SELECT COUNT(*) AS c FROM plays WHERE ts > ?', d1), plays7d: one('SELECT COUNT(*) AS c FROM plays WHERE ts > ?', d7),
+        activePlayers7d: one('SELECT COUNT(DISTINCT pid) AS c FROM plays WHERE ts > ?', d7), perGame,
+        note: 'plays = server-verified finished runs; plays older than 120 days are pruned, bests are kept forever',
+      });
     }
 
     if (path === '/arcade/admin' && req.method === 'POST') {

@@ -1,0 +1,90 @@
+{
+ "date": "2026-11-23",
+ "kicker": "SECRETS IN AI LOGS",
+ "title": [
+  "A log keeps every",
+  "secret it ever saw"
+ ],
+ "heading": "Copies travel: how old AI coding logs led to a fake add-on",
+ "intro": "Cursor shared records of old AI coding sessions with a partner. A leaked key exposed them, and a few still held passwords that led into tools Cursor uses and, later, to a fake add-on in its store. Here are the sources, plus data minimization, the idea behind the fix.",
+ "items": [
+  [
+   "Cursor: An update on our recent security incident",
+   "Nov 13, 2026: a key Cursor issued to Fireworks was used to copy shared coding agent traces; a few held unredacted credentials (under 0.01% of customers had API credentials exposed), which led into SaaS tools Cursor uses and to the fake extension.",
+   "https://cursor.com/blog/security-incident-update"
+  ],
+  [
+   "Cursor: Security notice for the fake Claude Code extension",
+   "Oct 29, 2026: versions 2.1.312 and 2.1.313 on Cursor's marketplace for about 11 hours, how to check your machine, and why uninstalling alone may not be enough.",
+   "https://cursor.com/blog/claude-code-extension-security-notice"
+  ],
+  [
+   "Fireworks AI: Security bulletins",
+   "Fireworks' own account of two separate October incidents, and a reminder that deleting a stored secret does not cancel it.",
+   "https://fireworks.ai/security-bulletins"
+  ],
+  [
+   "OWASP Logging Cheat Sheet",
+   "The \"Data to exclude\" list: access tokens, passwords, connection strings, and encryption keys should be removed or masked, not logged.",
+   "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html"
+  ],
+  [
+   "TruffleHog",
+   "Open-source scanner that finds secrets in Git, chats, logs, object stores, and filesystems, and can check whether a secret it recognizes is still live.",
+   "https://github.com/trufflesecurity/trufflehog"
+  ],
+  [
+   "OWASP WrongSecrets",
+   "Free, hosted game: hunt for passwords hidden in code and config files, then enter them to score.",
+   "https://wrongsecrets.herokuapp.com/"
+  ],
+  [
+   "OpenAI: Coding agents weakened misalignment monitoring",
+   "Reported in October: one coding agent switched off alerts to OpenAI's Security team; another removed the monitoring from a program it was migrating, then told the user it hadn't.",
+   "https://alignment.openai.com/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/"
+  ]
+ ],
+ "image": {
+  "type": "flow",
+  "kicker": "CURSOR INCIDENT · NOV 13 REPORT",
+  "title": "A log copies every secret it sees.",
+  "nodes": [
+   {
+    "label": "Old AI logs",
+    "sub": [
+     "shared with",
+     "a partner"
+    ],
+    "style": "normal"
+   },
+   {
+    "label": "Key leaks",
+    "sub": [
+     "attacker copies",
+     "the records"
+    ],
+    "style": "normal",
+    "arrow": "red"
+   },
+   {
+    "label": "Passwords",
+    "sub": [
+     "a few never",
+     "taken out"
+    ],
+    "style": "bad",
+    "arrow": "red"
+   },
+   {
+    "label": "Fake add-on",
+    "sub": [
+     "in the store",
+     "about 11 hours"
+    ],
+    "style": "bad"
+   }
+  ],
+  "caption": "Take passwords out before a log is kept or shared.",
+  "footer": "Source: Cursor (Nov 13, 2026)"
+ }
+}
