@@ -1,10 +1,3 @@
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-horizontal-dark.svg">
-    <img src="assets/logo-horizontal.svg" alt="Fencing Token" height="72">
-  </picture>
-</p>
-
 # Fencing Token: The AI Agent Security Roadmap
 
 **Systems that can say no.**
